@@ -1,0 +1,60 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/master-admin",
+      "destination": "https://roadrider-master-panel-hazel.vercel.app/"
+    },
+    {
+      "source": "/master-admin/:path*",
+      "destination": "https://roadrider-master-panel-hazel.vercel.app/:path*"
+    },
+    {
+      "source": "/vendor",
+      "destination": "https://roadrider-vendor-panel.vercel.app/"
+    },
+    {
+      "source": "/vendor/:path*",
+      "destination": "https://roadrider-vendor-panel.vercel.app/:path*"
+    },
+    {
+      "source": "/((?!downloads/|images/|assets/|favicon\\.png).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)\\.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
