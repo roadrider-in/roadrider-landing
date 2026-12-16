@@ -1,15 +1,8 @@
 import { ArrowUpRight, Lock, Store } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import {
-  ROADRIDER_LINKS,
-  ROADRIDER_ROUTES,
-  isConfiguredExternalUrl,
-} from "@/config/links";
+import { ROADRIDER_ROUTES } from "@/config/links";
 
 export function BusinessAccessSection() {
-  const vendorConfigured = isConfiguredExternalUrl(ROADRIDER_LINKS.vendorWeb);
-  const adminConfigured = isConfiguredExternalUrl(ROADRIDER_LINKS.masterAdmin);
-
   return (
     <section
       aria-label="Business and Operations Portal Access"
@@ -35,14 +28,7 @@ export function BusinessAccessSection() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               {/* Vendor Web Portal */}
               <a
-                href={
-                  vendorConfigured
-                    ? ROADRIDER_LINKS.vendorWeb
-                    : ROADRIDER_ROUTES.vendor
-                }
-                {...(vendorConfigured
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                href={ROADRIDER_ROUTES.vendor}
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#171514] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#2E2A28]"
               >
                 <Store className="h-4 w-4 text-[#E8C5B5]" aria-hidden="true" />
@@ -52,14 +38,7 @@ export function BusinessAccessSection() {
 
               {/* Master Admin Portal — Discreet authorized sign-in only (no public registration) */}
               <a
-                href={
-                  adminConfigured
-                    ? ROADRIDER_LINKS.masterAdmin
-                    : ROADRIDER_ROUTES.masterAdmin
-                }
-                {...(adminConfigured
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                href={ROADRIDER_ROUTES.masterAdmin}
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#171514]/20 bg-white px-5 py-3.5 text-sm font-medium text-[#343434] transition-all hover:border-[#171514] hover:text-[#171514]"
               >
                 <Lock className="h-3.5 w-3.5 text-[#6E6762]" aria-hidden="true" />

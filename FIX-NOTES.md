@@ -3,6 +3,8 @@
 Changed files (same paths as repo, overwrite karo):
 - vercel.json: destinations ab `<panel>/vendor/...` aur `<panel>/master-admin/...` pe jaate hain (sub-app base path ke saath match).
   Plus `/master-panel` -> `/master-admin` redirect.
+- src/sections/BusinessAccessSection.tsx: "Web Portals" section ke dono buttons bhi same-origin /vendor aur /master-admin pe (pehle vercel.app new tab).
+- src/sections/EcosystemSection.tsx: "Vendor Web Portal" button bhi same-origin /vendor pe.
 - src/components/Footer.tsx: Vendor Web Portal / Operations Console links ab `roadrider.in/vendor` aur
   `/master-admin` pe jaate hain (pehle vercel.app URL new tab mein khulta tha).
 - src/pages/PortalGatePage.tsx: agar client-side nav se yahan aa gaye to production mein ek baar hard reload

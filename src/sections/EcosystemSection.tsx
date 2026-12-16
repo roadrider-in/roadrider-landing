@@ -6,9 +6,7 @@ import {
   RevealImage,
 } from "@/components/AnimatedSection";
 import {
-  ROADRIDER_LINKS,
   ROADRIDER_ROUTES,
-  isConfiguredExternalUrl,
 } from "@/config/links";
 
 export function EcosystemSection() {
@@ -152,14 +150,7 @@ export function EcosystemSection() {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                   </Link>
                   <a
-                    href={
-                      isConfiguredExternalUrl(ROADRIDER_LINKS.vendorWeb)
-                        ? ROADRIDER_LINKS.vendorWeb
-                        : ROADRIDER_ROUTES.vendor
-                    }
-                    {...(isConfiguredExternalUrl(ROADRIDER_LINKS.vendorWeb)
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    href={ROADRIDER_ROUTES.vendor}
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/50 hover:bg-white/10"
                   >
                     <span>Vendor Web Portal</span>
