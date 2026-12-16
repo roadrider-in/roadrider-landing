@@ -19,6 +19,20 @@ export function PortalGatePage({ portal }: PortalGatePageProps) {
   const configured = isConfiguredExternalUrl(targetUrl);
 
   useEffect(() => {
+    // The real portal is served by a vercel.json rewrite, which only runs on a full
+    // page load. If we got here via client-side navigation, reload once (guarded).
+    if (import.meta.env.PROD) {
+      try {
+        const key = `rr-portal-reload:${window.location.pathname}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          window.location.replace(window.location.pathname + window.location.search);
+          return;
+        }
+      } catch {
+        /* sessionStorage unavailable: fall through to the gate page */
+      }
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
     document.title = isVendor
       ? "Vendor Web Portal | RoadRider"

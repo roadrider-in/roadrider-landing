@@ -105,15 +105,8 @@ export function ApkDownloadButton({
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C84B31]" />
           <span>
-            APK binary not uploaded yet at{" "}
-            <code className="rounded bg-white/80 px-1 py-0.5 font-mono text-[11px]">
-              public{apkUrl}
-            </code>
-            . Place the release APK there or configure its CDN URL in{" "}
-            <code className="rounded bg-white/80 px-1 py-0.5 font-mono text-[11px]">
-              src/config/links.ts
-            </code>
-            .
+            Ye APK abhi download ke liye available nahi hai. Thodi der baad
+            dobara try karein ya support@roadrider.in pe likhein.
           </span>
         </div>
       )}

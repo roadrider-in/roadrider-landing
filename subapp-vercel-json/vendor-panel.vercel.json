@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/vendor", "destination": "/vendor/index.html" },
+    { "source": "/vendor/:path*", "destination": "/vendor/index.html" }
+  ]
+}

@@ -1,12 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
-import {
-  ROADRIDER_CONTACT,
-  ROADRIDER_LINKS,
-  ROADRIDER_ROUTES,
-  isConfiguredExternalUrl,
-} from "@/config/links";
+import { ROADRIDER_CONTACT, ROADRIDER_ROUTES } from "@/config/links";
 import { scrollToTarget } from "@/hooks/useLenis";
 
 export function Footer() {
@@ -154,14 +149,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={
-                      isConfiguredExternalUrl(ROADRIDER_LINKS.vendorWeb)
-                        ? ROADRIDER_LINKS.vendorWeb
-                        : ROADRIDER_ROUTES.vendor
-                    }
-                    {...(isConfiguredExternalUrl(ROADRIDER_LINKS.vendorWeb)
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    href={ROADRIDER_ROUTES.vendor}
                     className="inline-flex items-center gap-1 hover:text-white transition-colors"
                   >
                     <span>Vendor Web Portal</span>
@@ -202,14 +190,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={
-                      isConfiguredExternalUrl(ROADRIDER_LINKS.masterAdmin)
-                        ? ROADRIDER_LINKS.masterAdmin
-                        : ROADRIDER_ROUTES.masterAdmin
-                    }
-                    {...(isConfiguredExternalUrl(ROADRIDER_LINKS.masterAdmin)
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    href={ROADRIDER_ROUTES.masterAdmin}
                     className="text-xs text-[#8C857E] hover:text-[#D4CEC7] transition-colors"
                   >
                     Operations Console

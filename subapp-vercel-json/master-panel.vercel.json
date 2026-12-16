@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/master-admin", "destination": "/master-admin/index.html" },
+    { "source": "/master-admin/:path*", "destination": "/master-admin/index.html" }
+  ]
+}
