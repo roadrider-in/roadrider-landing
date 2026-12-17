@@ -4,10 +4,22 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/master-panel", "destination": "/master-admin", "permanent": false },
-    { "source": "/master-panel/:path*", "destination": "/master-admin/:path*", "permanent": false }
+    {
+      "source": "/master-panel",
+      "destination": "/master-admin",
+      "permanent": false
+    },
+    {
+      "source": "/master-panel/:path*",
+      "destination": "/master-admin/:path*",
+      "permanent": false
+    }
   ],
   "rewrites": [
+    {
+      "source": "/api/admin/:path*",
+      "destination": "https://roadrider-master-panel-hazel.vercel.app/api/admin/:path*"
+    },
     {
       "source": "/master-admin",
       "destination": "https://roadrider-master-panel-hazel.vercel.app/master-admin/"
@@ -33,16 +45,31 @@
     {
       "source": "/downloads/(.*)\\.apk",
       "headers": [
-        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]
